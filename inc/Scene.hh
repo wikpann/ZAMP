@@ -1,6 +1,5 @@
 #ifndef SCENE_HH
 #define SCENE_HH
-#include <string>
 #include <memory>
 #include "GeomObject.hh"
 

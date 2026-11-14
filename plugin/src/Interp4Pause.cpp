@@ -30,7 +30,10 @@ AbstractInterp4Command* CreateCmdInterp(void)
  *
  */
 Interp4Pause::Interp4Pause()
-{}
+{
+  _ObjectName = "";
+  _PauseTime = 0;
+}
 
 
 
@@ -40,4 +43,20 @@ Interp4Pause::Interp4Pause()
 void Interp4Pause::PrintSyntax() const
 {
   cout << "   Pause  NazwaObiektu  CzasPausyMs[ms]" << endl;
+}
+
+bool Interp4Pause::ReadParams(std::istream &rStrm_CmdList) {
+  rStrm_CmdList >> _ObjectName >> _PauseTime;
+
+  if(rStrm_CmdList.fail()) {
+    std::cerr << "!!! Pause: Błędny format lub za mało parametrów." << std::endl;
+    return false;
+  }
+
+  if (_PauseTime < 0) {
+    std::cerr << "!!! Pause: Czas zatrzymania nie może być ujemny." << std::endl;
+    return false;
+  }
+
+  return true;
 }

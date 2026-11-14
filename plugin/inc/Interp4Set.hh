@@ -10,6 +10,19 @@
  * Plik zawiera definicję klasy Interp4Set ...
  */
 
+struct Pos {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+};
+
+struct Angle {
+    double phi = 0;
+    double theta = 0;
+    double psi = 0; 
+};
+
+
 /*!
  * \brief Modeluje interpreter polecenia Set
  *
@@ -17,8 +30,11 @@
  *  które wymusza jego pozycję.
  */
 class Interp4Set: public AbstractInterp4Command {
-
- public:
+private:
+    std::string _ObjectName;
+    Pos _Position;
+    Angle _Angle;
+public:
   /*!
    * \brief
    */
@@ -27,6 +43,7 @@ class Interp4Set: public AbstractInterp4Command {
    * \brief Wyświetla postać bieżącego polecenia (nazwę oraz wartości parametrów)
    */
   virtual void PrintSyntax() const override;
+  virtual bool ReadParams(std::istream &rStrm_CmdList) override;
 
  };
 

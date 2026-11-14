@@ -17,8 +17,10 @@
  *  które wymusza jego zatrzymanie się.
  */
 class Interp4Pause: public AbstractInterp4Command {
-
- public:
+private:
+    std::string _ObjectName;
+    int _PauseTime;
+public:
   /*!
    * \brief
    */
@@ -27,6 +29,7 @@ class Interp4Pause: public AbstractInterp4Command {
    * \brief Wyświetla postać bieżącego polecenia (nazwę oraz wartości parametrów)
    */
   virtual void PrintSyntax() const override;
+  virtual bool ReadParams(std::istream &rStrm_CmdList) override;
 
  };
 

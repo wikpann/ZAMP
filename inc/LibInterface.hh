@@ -28,7 +28,7 @@ public:
     LibInterface(void *LibHandler, std::string &CmdName, AbstractInterp4Command* (*pCreateInterp)(void));
     ~LibInterface();
     void loadPlugin();
-    void printSyntax();
+    AbstractInterp4Command* CreateCmd() const;
 };
 
 #endif

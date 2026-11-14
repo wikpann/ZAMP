@@ -22,6 +22,7 @@ void LibInterface::loadPlugin() {
     _LibHandler = dlopen(plugin_name.c_str(), RTLD_LAZY);
     if(_LibHandler == nullptr) {
         std::cerr << "!!! Nie znaleziono wtyczki " << plugin_name << std::endl;
+        std::cerr << "Powód (dlerror): " << dlerror() << std::endl;
         std::exit(1);
     }
 
@@ -37,17 +38,10 @@ void LibInterface::loadPlugin() {
     _pCreateInterp = reinterpret_cast<AbstractInterp4Command* (*)(void)>(pFun); 
 }
 
-void LibInterface::printSyntax() {
+AbstractInterp4Command* LibInterface::CreateCmd() const {
     if(_pCreateInterp == nullptr) {
-        std::cerr << "!!! Wtyczka " << _CmdName << "nie została załadowana" << std::endl;
-        return;
+        std::cerr << "!!! Wtyczka " << _CmdName << " nie została załadowana "  << std::endl;
+        std::exit(1);   
     }
-
-    AbstractInterp4Command *pInterp = _pCreateInterp();
-
-    std::cout << std::endl;
-    pInterp->PrintSyntax();
-    std::cout << std::endl;
-  
-    delete pInterp;
+    return _pCreateInterp();
 }

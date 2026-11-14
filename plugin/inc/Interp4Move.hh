@@ -17,8 +17,11 @@
  *  które wymusza jego ruch.
  */
 class Interp4Move: public AbstractInterp4Command {
-
- public:
+private:
+    std::string _ObjectName;
+    double _Speed;
+    double _Distance;
+public:
   /*!
    * \brief
    */
@@ -27,6 +30,7 @@ class Interp4Move: public AbstractInterp4Command {
    * \brief Wyświetla postać bieżącego polecenia (nazwę oraz wartości parametrów)
    */
   virtual void PrintSyntax() const override;
+  virtual bool ReadParams(std::istream &rStrm_CmdList) override;
 
  };
 

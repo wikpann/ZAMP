@@ -17,8 +17,13 @@
  *  które wymusza jego obrót.
  */
 class Interp4Rotate: public AbstractInterp4Command {
+private:
+  std::string _ObjectName;
+  char _Axis;
+  double _AngularVel;
+  double _RotationAngle;
 
- public:
+public:
   /*!
    * \brief
    */
@@ -27,6 +32,7 @@ class Interp4Rotate: public AbstractInterp4Command {
    * \brief Wyświetla postać bieżącego polecenia (nazwę oraz wartości parametrów)
    */
   virtual void PrintSyntax() const override;
+  virtual bool ReadParams(std::istream &rStrm_CmdList) override;
 
  };
 

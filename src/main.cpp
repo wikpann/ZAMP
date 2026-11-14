@@ -8,6 +8,7 @@ using namespace std;
 
 int main(int argc, char* argv[])
 {
+  ///////
   std::string line;
 
   if(argc < 2) {
@@ -20,29 +21,20 @@ int main(int argc, char* argv[])
     std::cerr << "Nie udało się otworzyć pliku" << std::endl;
     return 1;
   }
+  //////
 
   Set4LibInterface plugins;
   
-  while(std::getline(file, line)) {
-    std::shared_ptr<LibInterface> cmd = plugins.FindPlugin(line);
+  std::string cmd_name;
+  while(file >> cmd_name) {
+    std::shared_ptr<LibInterface> cmd = plugins.FindPlugin(cmd_name);
     if(cmd == nullptr) {
-      plugins.AddPlugin(line);
-      cmd = plugins.FindPlugin(line);
+      plugins.AddPlugin(cmd_name);
+      cmd = plugins.FindPlugin(cmd_name);
     }
-    cmd->printSyntax();
+    cmd->CreateCmd()->ReadParams(file);
+    cmd->CreateCmd()->PrintSyntax();
   }
-
-  file.close();
-
-  // void *pLibHnd_Move;
-  // AbstractInterp4Command *(*pCreateCmdInterp_Move)(void);
-  // std::string cmdName = "Pause";
-  // LibInterface interface(pLibHnd_Move, cmdName, pCreateCmdInterp_Move);
-  // interface.loadPlugin();
-  // interface.printSyntax();
-
-
-
 
   return 0;
 }

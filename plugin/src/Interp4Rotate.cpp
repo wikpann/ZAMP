@@ -30,7 +30,12 @@ AbstractInterp4Command* CreateCmdInterp(void)
  *
  */
 Interp4Rotate::Interp4Rotate()
-{}
+{
+  _ObjectName = "";
+  _Axis = 'x';
+  _AngularVel = 0;
+  _RotationAngle = 0;
+}
 
 
 
@@ -40,4 +45,25 @@ Interp4Rotate::Interp4Rotate()
 void Interp4Rotate::PrintSyntax() const
 {
   cout << "   Rotate  NazwaObiektu  NazwaOsi[x|y|z]  SzybkoscKatowa[stopnie/s]  KatObrotu[stopnie]" << endl;
+}
+
+bool Interp4Rotate::ReadParams(std::istream &rStrm_CmdList) {
+  rStrm_CmdList >> _ObjectName >> _Axis >> _AngularVel >> _RotationAngle;
+
+  if(rStrm_CmdList.fail()) {
+    std::cerr << "!!! Rotate: Błędny format lub za mało parametrów " << std::endl;
+    return false;
+  }
+
+  if (_Axis != 'x' && _Axis != 'y' && _Axis != 'z') {
+    std::cerr << "!!! Rotate: Nieprawidłowa nazwa osi " << std::endl;
+    return false;
+  }
+  if (_RotationAngle < 0) {
+    std::cerr << "!!! Rotate: Kąt obrotu nie może być ujemny " << std::endl;
+    return false;
+  }
+
+
+  return true;
 }

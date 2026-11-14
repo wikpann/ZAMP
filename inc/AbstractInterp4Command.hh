@@ -1,6 +1,7 @@
 #ifndef ABSTRACTINTERP4COMMAND_HH
 #define ABSTRACTINTERP4COMMAND_HH
 
+#include "Scene.hh"
 /*!
  * \file 
  * \brief Zawiera definicję klasy abstrakcyjnej AbstractInterp4Command
@@ -24,6 +25,8 @@
      * \brief Wyświetla składnię polecenia
      */
      virtual void PrintSyntax() const = 0;
+     virtual bool ReadParams(std::istream &rStrm_CmdList) = 0;
+     //bool ExecCmd(Scene &Scn);
   };
 
 
