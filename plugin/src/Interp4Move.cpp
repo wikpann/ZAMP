@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Interp4Move.hh"
+#include "GeomObject.hh"
 
 
 using std::cout;
@@ -59,7 +60,21 @@ bool Interp4Move::ReadParams(std::istream &rStrm_CmdList) {
     std::cerr << "!!! Move: Długość drogi nie może być ujemna." << std::endl;
     return false;
   }
-  std::cout << _Speed << std::endl;
 
   return true;
+}
+
+bool Interp4Move::ExecCmd(Scene &Scn)
+{
+    std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
+    if(p_object == nullptr) {
+      Scn.AddGeomObj(_ObjectName);
+      p_object = Scn.FindGeomObject(_ObjectName);
+    }
+    p_object->UseOrient_m().Normalize();
+    p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
+
+    std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
+
+    return true;
 }

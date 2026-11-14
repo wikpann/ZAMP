@@ -60,3 +60,15 @@ bool Interp4Pause::ReadParams(std::istream &rStrm_CmdList) {
 
   return true;
 }
+
+bool Interp4Pause::ExecCmd(Scene &Scn)
+{
+    std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
+    if(p_object == nullptr) {
+      Scn.AddGeomObj(_ObjectName);
+      p_object = Scn.FindGeomObject(_ObjectName);
+    }
+    std::cout << "Czas zatrzymania obiektu: " << _ObjectName << ": " << _PauseTime << std::endl;
+
+    return true;
+}

@@ -26,7 +26,7 @@
      */
      virtual void PrintSyntax() const = 0;
      virtual bool ReadParams(std::istream &rStrm_CmdList) = 0;
-     //bool ExecCmd(Scene &Scn);
+     virtual bool ExecCmd(Scene &Scn) = 0;
   };
 
 

@@ -67,3 +67,16 @@ bool Interp4Rotate::ReadParams(std::istream &rStrm_CmdList) {
 
   return true;
 }
+
+bool Interp4Rotate::ExecCmd(Scene &Scn)
+{
+    std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
+    if(p_object == nullptr) {
+      Scn.AddGeomObj(_ObjectName);
+      p_object = Scn.FindGeomObject(_ObjectName);
+    }
+
+    std::cout << "Parametry obrotu obiektu " << _ObjectName << " [oś;szybkość kątowa;kąt obrotu]: " << _Axis << ";" << _AngularVel << ";" <<_RotationAngle << std::endl;
+
+    return true;
+}

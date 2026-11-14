@@ -64,3 +64,15 @@ bool Interp4Set::ReadParams(std::istream &rStrm_CmdList) {
 
   return true;
 }
+
+bool Interp4Set::ExecCmd(Scene &Scn)
+{
+    std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
+    if(p_object == nullptr) {
+      Scn.AddGeomObj(_ObjectName);
+      p_object = Scn.FindGeomObject(_ObjectName);
+    }
+    std::cout << "Współrzędne obiektu " << _ObjectName << "[x;y;z;phi;theta;psi]: " << _Position.x << ";" << _Position.y << ";" << _Position.z << ";" << _Angle.phi << ";" << _Angle.theta << ";"<< _Angle.psi <<std::endl;
+  
+    return true;
+}

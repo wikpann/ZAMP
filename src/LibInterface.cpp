@@ -9,14 +9,16 @@ LibInterface::LibInterface(void *LibHandler, std::string &CmdName, AbstractInter
 
 }
 
-LibInterface::~LibInterface() {
+LibInterface::~LibInterface()
+{
     if(dlclose(_LibHandler) == -1) {
         std::cerr << "!!! Nie udało się zwolnić biblioteki " << std::endl;
         std::exit(1);
     }
 }
 
-void LibInterface::loadPlugin() {
+void LibInterface::loadPlugin()
+{
     const std::string plugin_name = "libInterp4" + _CmdName + ".so";
     
     _LibHandler = dlopen(plugin_name.c_str(), RTLD_LAZY);
@@ -28,8 +30,7 @@ void LibInterface::loadPlugin() {
 
     void *pFun = dlsym(_LibHandler,"CreateCmdInterp");
     if (pFun) {
-        std::cout  << ":)  Funkcja \"CreateCmdInterp\" zostala znaleziona we wtyczce "
-	    << "\"" << plugin_name << "\"." << std::endl;
+        //std::cout  << ":)  Funkcja \"CreateCmdInterp\" zostala znaleziona we wtyczce " << "\"" << plugin_name << "\"." << std::endl;
     } else {
         std::cerr << "!!! Nie znaleziono funkcji CreateCmdInterp" << std::endl;
         std::exit(1);
@@ -38,7 +39,8 @@ void LibInterface::loadPlugin() {
     _pCreateInterp = reinterpret_cast<AbstractInterp4Command* (*)(void)>(pFun); 
 }
 
-AbstractInterp4Command* LibInterface::CreateCmd() const {
+AbstractInterp4Command* LibInterface::CreateCmd() const
+{
     if(_pCreateInterp == nullptr) {
         std::cerr << "!!! Wtyczka " << _CmdName << " nie została załadowana "  << std::endl;
         std::exit(1);   
