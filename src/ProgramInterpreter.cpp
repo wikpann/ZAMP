@@ -1,10 +1,13 @@
 #include <fstream>
+#include <thread>
+#include <mutex>
 #include "ProgramInterpreter.hh"
 #include "LibInterface.hh"
 
-bool ProgramInterpreter::ExecProgram(const char *FileName_Prog)
+bool ProgramInterpreter::ExecProgram(const char *FileName_Prog, const char *FileName_Prog2)
 {
   std::fstream file(FileName_Prog);
+  std::fstream file(FileName_Prog2);
 
   if(!file.is_open()) {
     std::cerr << "Nie udało się otworzyć pliku" << std::endl;

@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
   //////
 
   ProgramInterpreter intpr;
-  intpr.ExecProgram(argv[1]);
+  intpr.ExecProgram(argv[1], argv[2]);
 
   return 0;
 }

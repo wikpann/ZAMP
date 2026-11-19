@@ -10,7 +10,7 @@ private:
     Scene Scn;
 
 public:
-    bool ExecProgram(const char *FileName_Prog);
+    bool ExecProgram(const char *FileName_Prog, const char *FileName_Prog2);
     
 
 };
