@@ -77,9 +77,9 @@ bool Interp4Move::ExecCmd(Scene &Scn)
     std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
 
 
-    while(p_object->GetPos_m() != p_object->GetPos_m() + p_object->GetOrient_m() * _Distance) {
-      p_object->UsePos_m() = p_object->GetPos_m() + (p_object->GetOrient_m() * _Distance);
-    }
+    // while(p_object->GetPos_m() != p_object->GetPos_m() + p_object->GetOrient_m() * _Distance) {
+    //   p_object->UsePos_m() = p_object->GetPos_m() + (p_object->GetOrient_m() * _Distance);
+    // }
 
     return true;
 }

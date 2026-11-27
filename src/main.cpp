@@ -7,7 +7,7 @@
 int main(int argc, char* argv[])
 {
   ///////
-  if(argc < 2) {
+  if(argc < 3) {
     std::cout << "Za mała liczba argumentów" << std::endl;
     return 1;
   }
