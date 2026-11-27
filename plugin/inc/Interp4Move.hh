@@ -21,6 +21,8 @@ private:
     std::string _ObjectName;
     double _Speed;
     double _Distance;
+    
+    const double _PartialDelay;
 public:
   /*!
    * \brief

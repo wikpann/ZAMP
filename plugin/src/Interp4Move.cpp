@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Interp4Move.hh"
 #include "GeomObject.hh"
+#include <unistd.h>
 
 
 using std::cout;
@@ -30,12 +31,7 @@ AbstractInterp4Command* CreateCmdInterp(void)
 /*!
  *
  */
-Interp4Move::Interp4Move()
-{
-  _ObjectName = "";
-  _Speed = 0;
-  _Distance = 0;
-}
+Interp4Move::Interp4Move() : _PartialDelay(0.5), _ObjectName(""), _Speed(0), _Distance(0) {}
 
 
 
@@ -71,15 +67,20 @@ bool Interp4Move::ExecCmd(Scene &Scn)
       Scn.AddGeomObj(_ObjectName);
       p_object = Scn.FindGeomObject(_ObjectName);
     }
+    // p_object->UseOrient_m().Normalize();
+    // p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
+
+    // std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
+
+    double current_distance = 0;
+    double one_step_distance = _Speed * _PartialDelay;
     p_object->UseOrient_m().Normalize();
-    p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
-
-    std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
-
-
-    // while(p_object->GetPos_m() != p_object->GetPos_m() + p_object->GetOrient_m() * _Distance) {
-    //   p_object->UsePos_m() = p_object->GetPos_m() + (p_object->GetOrient_m() * _Distance);
-    // }
+    while(current_distance < _Distance) {
+      p_object->UsePos_m() = p_object->GetPos_m() + (p_object->GetOrient_m() * one_step_distance);
+      current_distance += one_step_distance;
+      std::cout << "Pozycja " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
+      usleep(static_cast<int>(_PartialDelay * 1000000));
+    }
 
     return true;
 }
