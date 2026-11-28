@@ -36,3 +36,8 @@ g3d::Vector &GeomObject::UseOrient_m()
 {
     return _Orient_m;
 }
+
+std::mutex &GeomObject::UseGuard()
+{
+    return _Guard;
+}

@@ -65,7 +65,7 @@ bool Interp4Set::ReadParams(std::istream &rStrm_CmdList) {
   return true;
 }
 
-bool Interp4Set::ExecCmd(Scene &Scn)
+bool Interp4Set::ExecCmd(Scene &Scn, ComChannel &Channel)
 {
     std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
     if(p_object == nullptr) {

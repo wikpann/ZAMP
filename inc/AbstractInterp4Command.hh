@@ -2,6 +2,7 @@
 #define ABSTRACTINTERP4COMMAND_HH
 
 #include "Scene.hh"
+#include "ComChannel.hh"
 /*!
  * \file 
  * \brief Zawiera definicję klasy abstrakcyjnej AbstractInterp4Command
@@ -26,7 +27,7 @@
      */
      virtual void PrintSyntax() const = 0;
      virtual bool ReadParams(std::istream &rStrm_CmdList) = 0;
-     virtual bool ExecCmd(Scene &Scn) = 0;
+     virtual bool ExecCmd(Scene &Scn, ComChannel &Channel) = 0;
   };
 
 

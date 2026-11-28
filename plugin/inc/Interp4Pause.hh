@@ -30,7 +30,7 @@ public:
    */
   virtual void PrintSyntax() const override;
   virtual bool ReadParams(std::istream &rStrm_CmdList) override;
-  virtual bool ExecCmd(Scene &Scn) override;
+  virtual bool ExecCmd(Scene &Scn, ComChannel &Channel) override;
  };
 
 #endif

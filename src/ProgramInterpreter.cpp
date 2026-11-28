@@ -2,6 +2,14 @@
 #include "ProgramInterpreter.hh"
 #include "LibInterface.hh"
 
+ProgramInterpreter::ProgramInterpreter()
+{
+  _LibManager.AddPlugin("Move");
+  _LibManager.AddPlugin("Pause");
+  _LibManager.AddPlugin("Rotate");
+  _LibManager.AddPlugin("Set");
+}
+
 bool ProgramInterpreter::ExecProgram(const char *FileName_Prog1, const char *FileName_Prog2)
 {
   std::fstream file1(FileName_Prog1);
@@ -28,16 +36,14 @@ bool ProgramInterpreter::ExecProgram(const char *FileName_Prog1, const char *Fil
 void ProgramInterpreter::ExecProgram_thread(std::fstream *file) {
   std::string cmd_name;
   while(*file >> cmd_name) {
-    mtx.lock();
     std::shared_ptr<LibInterface> cmd = _LibManager.FindPlugin(cmd_name);
     if(cmd == nullptr) {
-      _LibManager.AddPlugin(cmd_name);
-      cmd = _LibManager.FindPlugin(cmd_name);
+      std::cerr << "Wtyczka o nazwie " << cmd_name << " nie została dodana do Set4LibInterface" << std::endl;
     }
-    mtx.unlock();
     AbstractInterp4Command* interp = cmd->CreateCmd();
     interp->ReadParams(*file);
-    interp->ExecCmd(Scn);
+    interp->ExecCmd(_Scn, _Channel);
     delete interp;
   }
 }
+///?

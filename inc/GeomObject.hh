@@ -1,12 +1,15 @@
 #ifndef GEOMOBJECT_HH
 #define GEOMOBJECT_HH
 #include "g3dVector.hh"
+#include <mutex>
 
 class GeomObject {
 private:
     std::string Name;
     g3d::Vector _Pos_m;
     g3d::Vector _Orient_m;
+
+    std::mutex _Guard;
 
 public:
     GeomObject();
@@ -16,6 +19,8 @@ public:
     g3d::Vector &UsePos_m();
     const g3d::Vector GetOrient_m() const;
     g3d::Vector &UseOrient_m();
+
+    std::mutex &UseGuard();
 };
 
 #endif

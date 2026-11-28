@@ -60,27 +60,38 @@ bool Interp4Move::ReadParams(std::istream &rStrm_CmdList) {
   return true;
 }
 
-bool Interp4Move::ExecCmd(Scene &Scn)
+bool Interp4Move::ExecCmd(Scene &Scn, ComChannel &Channel)
 {
-    std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
-    if(p_object == nullptr) {
-      Scn.AddGeomObj(_ObjectName);
-      p_object = Scn.FindGeomObject(_ObjectName);
-    }
-    // p_object->UseOrient_m().Normalize();
-    // p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
+  std::shared_ptr<GeomObject> p_object = Scn.FindGeomObject(_ObjectName);
+  if(p_object == nullptr) {
+    Scn.AddGeomObj(_ObjectName);
+    p_object = Scn.FindGeomObject(_ObjectName);
+  }
+  // p_object->UseOrient_m().Normalize();
+  // p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
 
-    // std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
+  // std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
 
-    double current_distance = 0;
-    double one_step_distance = _Speed * _PartialDelay;
+  double current_distance = 0;
+  double one_step_distance = _Speed * _PartialDelay;
+  {
+    std::lock_guard<std::mutex> Lock(p_object->UseGuard());
     p_object->UseOrient_m().Normalize();
-    while(current_distance < _Distance) {
+  }
+  while(current_distance < _Distance) {
+    std::ostringstream pos_string;
+    {
+      std::lock_guard<std::mutex> Lock(p_object->UseGuard());
       p_object->UsePos_m() = p_object->GetPos_m() + (p_object->GetOrient_m() * one_step_distance);
-      current_distance += one_step_distance;
-      std::cout << "Pozycja " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
-      usleep(static_cast<int>(_PartialDelay * 1000000));
+      pos_string << p_object->GetPos_m();
     }
+    current_distance += one_step_distance;
+    //std::cout << "Pozycja " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
+    const std::string pos_message = "Pozycja " + _ObjectName + ": " + pos_string.str();
+    Channel.Print(pos_message);
+    usleep(static_cast<int>(_PartialDelay * 1000000));
+  }
 
-    return true;
+
+  return true;
 }

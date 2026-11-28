@@ -15,6 +15,7 @@ bool Scene::AddGeomObj(const std::string &ObjName)
 
 std::shared_ptr<GeomObject> Scene::FindGeomObject(const std::string &ObjName)
 {
+    std::lock_guard<std::mutex> Lock(_Guard);
     if(this->find(ObjName) == this->end()) {
         return nullptr;
     }
