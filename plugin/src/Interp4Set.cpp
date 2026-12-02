@@ -49,7 +49,7 @@ bool Interp4Set::ReadParams(std::istream &rStrm_CmdList) {
   rStrm_CmdList >> _ObjectName >> _Position.x >> _Position.y >> _Position.z >> _Angle.phi >> _Angle.theta >> _Angle.psi;
 
   if(rStrm_CmdList.fail()) {
-    std::cerr << "!!! Rotate: Błędny format lub za mało parametrów " << std::endl;
+    std::cerr << "!!! Set: Błędny format lub za mało parametrów " << std::endl;
     return false;
   }
 
@@ -73,7 +73,6 @@ bool Interp4Set::ExecCmd(Scene &Scn, ComChannel &Channel)
       Scn.AddGeomObj(_ObjectName);
       p_object = Scn.FindGeomObject(_ObjectName);
     }
-    std::cout << "Współrzędne obiektu " << _ObjectName << "[x;y;z;phi;theta;psi]: " << _Position.x << ";" << _Position.y << ";" << _Position.z << ";" << _Angle.phi << ";" << _Angle.theta << ";"<< _Angle.psi <<std::endl;
     
     std::ostringstream pos_string;
     std::ostringstream orient_string;
