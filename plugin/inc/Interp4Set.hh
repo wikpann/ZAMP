@@ -2,7 +2,7 @@
 #define  COMMAND4Set_HH
 
 #include "AbstractInterp4Command.hh"
-
+#include "GeomObject.hh"
 /*!
  * \file
  * \brief Definicja klasy Interp4Set
@@ -21,7 +21,6 @@ struct Angle {
     double theta = 0;
     double psi = 0; 
 };
-
 
 /*!
  * \brief Modeluje interpreter polecenia Set

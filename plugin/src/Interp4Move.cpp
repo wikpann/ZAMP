@@ -31,7 +31,7 @@ AbstractInterp4Command* CreateCmdInterp(void)
 /*!
  *
  */
-Interp4Move::Interp4Move() : _PartialDelay(0.5), _ObjectName(""), _Speed(0), _Distance(0) {}
+Interp4Move::Interp4Move() : _PartialDelay(0.1), _ObjectName(""), _Speed(0), _Distance(0) {}
 
 
 
@@ -67,11 +67,6 @@ bool Interp4Move::ExecCmd(Scene &Scn, ComChannel &Channel)
     Scn.AddGeomObj(_ObjectName);
     p_object = Scn.FindGeomObject(_ObjectName);
   }
-  // p_object->UseOrient_m().Normalize();
-  // p_object->UsePos_m() = p_object->GetPos_m() + p_object->GetOrient_m() * _Distance;
-
-  // std::cout << "Nowa pozycja obiektu " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
-
   double current_distance = 0;
   double one_step_distance = _Speed * _PartialDelay;
   {
@@ -87,8 +82,7 @@ bool Interp4Move::ExecCmd(Scene &Scn, ComChannel &Channel)
     }
     current_distance += one_step_distance;
     //std::cout << "Pozycja " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
-    const std::string pos_message = "Pozycja " + _ObjectName + ": " + pos_string.str();
-    Channel.Print(pos_message);
+    Channel.Print("Pozycja " + _ObjectName + ": " + pos_string.str());
     usleep(static_cast<int>(_PartialDelay * 1000000));
   }
 

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Interp4Pause.hh"
+#include <unistd.h>
 
 
 using std::cout;
@@ -68,7 +69,7 @@ bool Interp4Pause::ExecCmd(Scene &Scn, ComChannel &Channel)
       Scn.AddGeomObj(_ObjectName);
       p_object = Scn.FindGeomObject(_ObjectName);
     }
-    std::cout << "Czas zatrzymania obiektu: " << _ObjectName << ": " << _PauseTime << std::endl;
+    usleep(static_cast<int>(_PauseTime * 1000000));
 
     return true;
 }

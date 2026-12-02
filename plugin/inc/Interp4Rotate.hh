@@ -19,9 +19,10 @@
 class Interp4Rotate: public AbstractInterp4Command {
 private:
   std::string _ObjectName;
-  char _Axis;
+  std::string _Axis;
   double _AngularVel;
   double _RotationAngle;
+  const double _PartialDelay;
 
 public:
   /*!

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Interp4Set.hh"
+#include <cmath>
 
 
 using std::cout;
@@ -73,6 +74,21 @@ bool Interp4Set::ExecCmd(Scene &Scn, ComChannel &Channel)
       p_object = Scn.FindGeomObject(_ObjectName);
     }
     std::cout << "Współrzędne obiektu " << _ObjectName << "[x;y;z;phi;theta;psi]: " << _Position.x << ";" << _Position.y << ";" << _Position.z << ";" << _Angle.phi << ";" << _Angle.theta << ";"<< _Angle.psi <<std::endl;
-  
+    
+    std::ostringstream pos_string;
+    std::ostringstream orient_string;
+    double theta_rad = _Angle.theta * M_PI / 180.0;
+    double psi_rad   = _Angle.psi * M_PI / 180.0;
+
+    {
+      std::lock_guard<std::mutex> Lock(p_object->UseGuard());
+      p_object->UsePos_m() = g3d::Vector(_Position.x, _Position.y, _Position.z);
+      p_object->UseOrient_m() = g3d::Vector(std::cos(psi_rad) * std::cos(theta_rad), std::sin(psi_rad) * std::cos(theta_rad), -std::sin(theta_rad));
+      pos_string << p_object->GetPos_m();
+      orient_string << p_object->UseOrient_m();
+    } 
+    Channel.Print("Pozycja " + _ObjectName + ": " + pos_string.str());
+    Channel.Print("Orientacja " + _ObjectName + ": " + orient_string.str());
+
     return true;
 }
