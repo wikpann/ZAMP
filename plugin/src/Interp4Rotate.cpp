@@ -68,17 +68,15 @@ bool Interp4Rotate::ExecCmd(Scene &Scn, ComChannel &Channel)
       Scn.AddGeomObj(_ObjectName);
       p_object = Scn.FindGeomObject(_ObjectName);
     }
-
-    std::cout << "Parametry obrotu obiektu " << _ObjectName << " [oś;szybkość kątowa;kąt obrotu]: " << _Axis << ";" << _AngularVel << ";" <<_RotationAngle << std::endl;
     
     double current_angle = 0.0;
     double step_angle_deg = _AngularVel * _PartialDelay;
-    double step_rad = step_angle_deg * M_PI / 180.0;;
+    double step_rad = step_angle_deg * M_PI / 180.0;
 
     double c = std::cos(step_rad);
     double s = std::sin(step_rad);
     
-    while (std::abs(current_angle) < std::abs(_RotationAngle)) {
+    while (current_angle < _RotationAngle) {
       std::ostringstream orient_string;
       {
         std::lock_guard<std::mutex> Lock(p_object->UseGuard());

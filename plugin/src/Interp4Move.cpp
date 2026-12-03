@@ -81,7 +81,6 @@ bool Interp4Move::ExecCmd(Scene &Scn, ComChannel &Channel)
       pos_string << p_object->GetPos_m();
     }
     current_distance += one_step_distance;
-    //std::cout << "Pozycja " << _ObjectName << ": " << p_object->GetPos_m() << std::endl;
     Channel.Print("Pozycja " + _ObjectName + ": " + pos_string.str());
     usleep(static_cast<int>(_PartialDelay * 1000000));
   }
